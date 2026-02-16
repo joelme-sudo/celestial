@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Divine Solution Parish</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #faf8f5;
+            color: #2c2c2c;
+            transition: background 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+
+        /* Dark mode */
+        body.dark {
+            background: #121212;
+            color: #e0e0e0;
+        }
+        body.dark .card,
+        body.dark .bottom-nav,
+        body.dark .drawer,
+        body.dark .modal-content,
+        body.dark .fab-menu,
+        body.dark .detail-card {
+            background: #1e1e1e;
+            color: #ddd;
+        }
+        body.dark .btn-outline-light {
+            border-color: #d4af37;
+            color: #d4af37;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            transition: background 0.3s, box-shadow 0.3s, backdrop-filter 0.3s;
+            background: transparent;
+            color: white;
+            backdrop-filter: blur(0);
+        }
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        body.dark .navbar.scrolled {
+            background: rgba(30, 30, 30, 0.95);
+            color: #eee;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .logo i {
+            font-size: 2rem;
+            color: #b8860b;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            color: inherit;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #b8860b;
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-right {
+            display: flex;
+            gap: 1rem;
+        }
+        .nav-right button {
+            background: none;
+            border: none;
+            color: inherit;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+        }
+
+        /* Hero Section with Morphing Background */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            overflow: hidden;
+        }
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            animation: morphBackground 24s infinite ease-in-out;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        @keyframes morphBackground {
+            0%, 100% { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://picsum.photos/1920/1080?random=1'); }
+            20% { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://picsum.photos/1920/1080?random=2'); }
+            40% { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://picsum.photos/1920/1080?random=3'); }
+            60% { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://picsum.photos/1920/1080?random=4'); }
+            80% { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://picsum.photos/1920/1080?random=5'); }
+        }
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+        }
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInDown 1s;
+        }
+        .hero-content .shepherd {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            margin-bottom: 1rem;
+            color: #d4af37;
+            animation: fadeInUp 1s 0.2s both;
+        }
+        .hero-content p {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s 0.4s both;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s 0.6s both;
+        }
+        .btn {
+            background: #b8860b;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            border: 2px solid transparent;
+            display: inline-block;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(184, 134, 11, 0.3);
+        }
+        .btn-outline-light {
+            background: transparent;
+            border-color: white;
+            color: white;
+        }
+        .btn:hover {
+            background: #d4af37;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(184, 134, 11, 0.4);
+        }
+        .btn-outline-light:hover {
+            background: white;
+            color: #b8860b;
+        }
+        .btn-back {
+            background: transparent;
+            border: 2px solid #b8860b;
+            color: #b8860b;
+            margin-bottom: 1rem;
+        }
+        .btn-back:hover {
+            background: #b8860b;
+            color: white;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Main content wrapper */
+        .main-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Section headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: #4b2e2e;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: #b8860b;
+        }
+        body.dark .section-header h2 {
+            color: #d4af37;
+        }
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 1rem auto 0;
+        }
+
+        /* Cards & grids */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .dark .card {
+            background: #2a2a2a;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Detail pages */
+        .detail-page {
+            display: none;
+        }
+        .detail-page.active {
+            display: block;
+        }
+        .detail-card {
+            background: white;
+            border-radius: 30px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .detail-card img {
+            width: 100%;
+            border-radius: 20px;
+            margin: 1rem 0;
+        }
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+        .category-tab {
+            background: #f0e9dd;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .category-tab.active {
+            background: #b8860b;
+            color: white;
+        }
+
+        /* About section */
+        .about-content p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        .about-image img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transition: transform 0.5s;
+        }
+        .about-image img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Ministry cards */
+        .ministry-card {
+            text-align: center;
+            background: white;
+            border-radius: 30px;
+            padding: 2rem 1rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .ministry-card i {
+            font-size: 3rem;
+            color: #b8860b;
+            margin-bottom: 1rem;
+        }
+        .ministry-card h3 {
+            margin-bottom: 0.5rem;
+            color: #4b2e2e;
+        }
+        .dark .ministry-card h3 {
+            color: #d4af37;
+        }
+        .ministry-card:hover {
+            background: #b8860b;
+            color: white;
+        }
+        .ministry-card:hover i {
+            color: white;
+        }
+
+        /* Events list */
+        .event-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f9f3e9;
+            border-radius: 60px;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .dark .event-item {
+            background: #2a2a2a;
+        }
+        .event-item:hover {
+            transform: translateX(10px);
+        }
+        .event-date {
+            background: #b8860b;
+            color: white;
+            min-width: 80px;
+            height: 80px;
+            border-radius: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        .event-date .day {
+            font-size: 2rem;
+            line-height: 1;
+        }
+        .event-details h3 {
+            margin-bottom: 0.3rem;
+        }
+
+        /* Gallery grid */
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 30px;
+            aspect-ratio: 1 / 1;
+            cursor: pointer;
+            display: block; /* ensure visible */
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Live Section */
+        .live-stream-container {
+            background: #000;
+            border-radius: 30px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            margin-bottom: 2rem;
+        }
+        .live-stream-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .social-links-large {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .social-link-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            color: #b8860b;
+            transition: transform 0.3s;
+        }
+        .social-link-item i {
+            font-size: 3rem;
+        }
+        .social-link-item:hover {
+            transform: translateY(-5px);
+            color: #d4af37;
+        }
+
+        /* Contact section */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+        }
+        .info-item i {
+            font-size: 1.8rem;
+            color: #b8860b;
+            width: 40px;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 60px;
+            font-family: inherit;
+            transition: border 0.3s;
+        }
+        .contact-form textarea {
+            border-radius: 30px;
+            resize: vertical;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #b8860b;
+        }
+
+        /* Video section */
+        .video-player {
+            width: 100%;
+            border-radius: 30px;
+            margin-bottom: 1rem;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+        }
+        .video-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .video-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #f0e9dd;
+            padding: 0.8rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .dark .video-item {
+            background: #2a2a2a;
+        }
+        .video-item:hover {
+            background: #b8860b;
+            color: white;
+            transform: translateX(5px);
+        }
+        .video-thumb {
+            width: 60px;
+            height: 60px;
+            background: #b8860b;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c1810;
+            color: white;
+            padding: 3rem 1rem 1rem;
+            margin-top: 3rem;
+        }
+        .dark footer {
+            background: #0a0a0a;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #d4af37;
+        }
+        .footer-section ul {
+            list-style: none;
+        }
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-section a:hover {
+            color: #d4af37;
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            transition: 0.3s;
+        }
+        .social-links a:hover {
+            background: #b8860b;
+            transform: translateY(-3px);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Bottom navigation (mobile) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            display: none;
+            justify-content: space-around;
+            padding: 0.6rem 0 1.2rem;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            z-index: 20;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #999;
+            font-size: 0.8rem;
+            transition: color 0.2s;
+            cursor: pointer;
+            flex: 1;
+        }
+        .nav-item i {
+            font-size: 1.6rem;
+            margin-bottom: 0.2rem;
+        }
+        .nav-item.active {
+            color: #b8860b;
+            font-weight: 600;
+        }
+        @media (max-width: 768px) {
+            .bottom-nav {
+                display: flex;
+            }
+            .main-wrapper {
+                padding-bottom: 80px;
+            }
+        }
+
+        /* FAB */
+        .fab {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: #b8860b;
+            width: 60px;
+            height: 60px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            z-index: 25;
+        }
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+            background: #d4af37;
+        }
+        .fab-menu {
+            position: fixed;
+            bottom: 160px;
+            right: 20px;
+            background: white;
+            border-radius: 20px;
+            padding: 0.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 26;
+        }
+        .fab-menu.show {
+            display: flex;
+        }
+        .fab-menu-item {
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            background: #f5f5f5;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .fab-menu-item:hover {
+            background: #b8860b;
+            color: white;
+        }
+
+        /* Drawer */
+        .drawer {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            z-index: 100;
+            transition: left 0.3s;
+            padding: 2rem 1rem;
+            box-shadow: 2px 0 20px rgba(0,0,0,0.2);
+        }
+        .drawer.open {
+            left: 0;
+        }
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 99;
+            display: none;
+        }
+        .drawer-overlay.show {
+            display: block;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 40px;
+            padding: 2rem;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal-content h3 {
+            margin-bottom: 1rem;
+        }
+        .modal-content input,
+        .modal-content textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+        }
+        .close-modal {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <i class="fas fa-cross"></i>
+            <span>Divine Solution</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#ministries">Ministries</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#live">Live</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#media">Media</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+            <button id="themeToggle"><i class="fas fa-moon"></i></button>
+            <button class="hamburger" id="menuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Morphing Background -->
+    <section class="hero" id="home">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <h1>Divine Solution Parish</h1>
+            <div class="shepherd">Shepherd Rufus Ojo</div>
+            <p>Worship with us: Sundays 9:00 AM & 11:00 AM</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn">Watch Live</a>
+                <a href="#" class="btn btn-outline-light">Give</a>
+                <a href="#" class="btn btn-outline-light" onclick="openModal('prayerModal')">Prayer Request</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Area (Home Page) -->
+    <div id="homePage" class="main-wrapper">
+        <!-- About Section -->
+        <section id="about" class="reveal">
+            <div class="section-header">
+                <h2>About Us</h2>
+                <p>Learn more about our faith community</p>
+            </div>
+            <div class="grid-2">
+                <div class="about-content">
+                    <p>Divine Solution Parish is a place where faith meets action. Under the leadership of Shepherd Rufus Ojo, we are committed to spreading God's love, supporting families, and serving our community.</p>
+                    <p>Our parish has been a beacon of hope for over 20 years, offering spiritual guidance, meaningful connections, and opportunities to grow in faith. We believe in the power of prayer and the strength of community.</p>
+                    <p>Whether you're new to the area or seeking a spiritual home, you are welcome here. Come and experience the warmth of Divine Solution.</p>
+                    <a href="#" class="btn">Read More</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://picsum.photos/600/400?random=2" alt="Church interior">
+                </div>
+            </div>
+        </section>
+
+        <!-- Ministries Section -->
+        <section id="ministries" class="reveal">
+            <div class="section-header">
+                <h2>Our Ministries</h2>
+                <p>Click on any ministry to learn more</p>
+            </div>
+            <div class="grid-3">
+                <div class="ministry-card" onclick="showDetail('ministry', 'children')">
+                    <i class="fas fa-child"></i>
+                    <h3>Children's Ministry</h3>
+                    <p>Nurturing young hearts with God's love.</p>
+                </div>
+                <div class="ministry-card" onclick="showDetail('ministry', 'youth')">
+                    <i class="fas fa-user-friends"></i>
+                    <h3>Youth Ministry</h3>
+                    <p>Empowering the next generation.</p>
+                </div>
+                <div class="ministry-card" onclick="showDetail('ministry', 'women')">
+                    <i class="fas fa-female"></i>
+                    <h3>Women's Ministry</h3>
+                    <p>Fellowship and growth for women.</p>
+                </div>
+                <div class="ministry-card" onclick="showDetail('ministry', 'men')">
+                    <i class="fas fa-male"></i>
+                    <h3>Men's Ministry</h3>
+                    <p>Building strong men of faith.</p>
+                </div>
+                <div class="ministry-card" onclick="showDetail('ministry', 'worship')">
+                    <i class="fas fa-music"></i>
+                    <h3>Worship Team</h3>
+                    <p>Leading in praise and worship.</p>
+                </div>
+                <div class="ministry-card" onclick="showDetail('ministry', 'outreach')">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3>Outreach</h3>
+                    <p>Serving our community with love.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events" class="reveal">
+            <div class="section-header">
+                <h2>Upcoming Events</h2>
+                <p>Click on an event for details</p>
+            </div>
+            <div class="card">
+                <div class="event-item" onclick="showDetail('event', 'picnic')">
+                    <div class="event-date">
+                        <span class="day">15</span>
+                        <span>JUN</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Summer Picnic</h3>
+                        <p>Central Park · 2:00 PM</p>
+                    </div>
+                </div>
+                <div class="event-item" onclick="showDetail('event', 'prayer')">
+                    <div class="event-date">
+                        <span class="day">22</span>
+                        <span>JUN</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Prayer Night</h3>
+                        <p>Sanctuary · 7:00 PM</p>
+                    </div>
+                </div>
+                <div class="event-item" onclick="showDetail('event', 'outreach')">
+                    <div class="event-date">
+                        <span class="day">29</span>
+                        <span>JUN</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Community Outreach</h3>
+                        <p>Downtown · 10:00 AM</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Section -->
+        <section id="live" class="reveal">
+            <div class="section-header">
+                <h2>Live Stream</h2>
+                <p>Join us online for worship and services</p>
+            </div>
+            <div class="card">
+                <div class="live-stream-container">
+                    <!-- Replace this iframe src with your actual YouTube live stream embed URL -->
+                    <iframe src="https://www.youtube.com/embed/live_stream?channel=UCYOURCHANNELID" allowfullscreen></iframe>
+                </div>
+                <p style="text-align: center; margin: 1rem 0;">We stream live every Sunday at 9:00 AM and 11:00 AM. You can also watch on our social media channels.</p>
+                <div class="social-links-large">
+                    <a href="#" target="_blank" class="social-link-item">
+                        <i class="fab fa-facebook"></i>
+                        <span>Facebook</span>
+                    </a>
+                    <a href="#" target="_blank" class="social-link-item">
+                        <i class="fab fa-youtube"></i>
+                        <span>YouTube</span>
+                    </a>
+                    <a href="#" target="_blank" class="social-link-item">
+                        <i class="fab fa-instagram"></i>
+                        <span>Instagram</span>
+                    </a>
+                </div>
+                <p style="text-align: center; margin-top: 2rem; font-style: italic;">Follow us for updates and live notifications!</p>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="reveal">
+            <div class="section-header">
+                <h2>Gallery</h2>
+                <p>Browse photos by category</p>
+            </div>
+            <div class="category-tabs">
+                <div class="category-tab active" onclick="filterGallery('all')">All</div>
+                <div class="category-tab" onclick="filterGallery('harvest')">Harvest</div>
+                <div class="category-tab" onclick="filterGallery('thanksgiving')">Thanksgiving</div>
+                <div class="category-tab" onclick="filterGallery('naming')">Naming</div>
+                <div class="category-tab" onclick="filterGallery('sunday')">Sunday Service</div>
+                <div class="category-tab" onclick="filterGallery('children')">Children's Church</div>
+            </div>
+            <div class="grid-4" id="galleryGrid">
+                <!-- Harvest -->
+                <div class="gallery-item" data-category="harvest"><img src="https://picsum.photos/400/400?random=20" alt="Harvest"></div>
+                <div class="gallery-item" data-category="harvest"><img src="https://picsum.photos/400/400?random=21" alt="Harvest"></div>
+                <div class="gallery-item" data-category="harvest"><img src="https://picsum.photos/400/400?random=22" alt="Harvest"></div>
+                <!-- Thanksgiving -->
+                <div class="gallery-item" data-category="thanksgiving"><img src="https://picsum.photos/400/400?random=23" alt="Thanksgiving"></div>
+                <div class="gallery-item" data-category="thanksgiving"><img src="https://picsum.photos/400/400?random=24" alt="Thanksgiving"></div>
+                <!-- Naming -->
+                <div class="gallery-item" data-category="naming"><img src="https://picsum.photos/400/400?random=25" alt="Naming"></div>
+                <div class="gallery-item" data-category="naming"><img src="https://picsum.photos/400/400?random=26" alt="Naming"></div>
+                <!-- Sunday Service -->
+                <div class="gallery-item" data-category="sunday"><img src="https://picsum.photos/400/400?random=27" alt="Sunday"></div>
+                <div class="gallery-item" data-category="sunday"><img src="https://picsum.photos/400/400?random=28" alt="Sunday"></div>
+                <div class="gallery-item" data-category="sunday"><img src="https://picsum.photos/400/400?random=29" alt="Sunday"></div>
+                <!-- Children's Church -->
+                <div class="gallery-item" data-category="children"><img src="https://picsum.photos/400/400?random=30" alt="Children"></div>
+                <div class="gallery-item" data-category="children"><img src="https://picsum.photos/400/400?random=31" alt="Children"></div>
+            </div>
+        </section>
+
+        <!-- Media Section -->
+        <section id="media" class="reveal">
+            <div class="section-header">
+                <h2>Sermon Videos</h2>
+                <p>Watch recent messages from Shepherd Rufus Ojo</p>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <video id="mainVideoPlayer" class="video-player" controls poster="https://picsum.photos/400/225?random=50">
+                        <source src="videos/latest-sermon.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <h3 id="videoTitle">Latest Sermon: "Faith in Action"</h3>
+                    <p id="videoSubtitle">Shepherd Rufus Ojo · June 12, 2025</p>
+                </div>
+                <div class="video-list">
+                    <div class="video-item" onclick="loadVideo('videos/sermon1.mp4', 'The Power of Prayer', 'Shepherd Rufus Ojo · June 5, 2025')">
+                        <div class="video-thumb"><i class="fas fa-play"></i></div>
+                        <div><strong>The Power of Prayer</strong><br>Shepherd Rufus Ojo</div>
+                    </div>
+                    <div class="video-item" onclick="loadVideo('videos/sermon2.mp4', 'Walking in Faith', 'Shepherd Rufus Ojo · May 29, 2025')">
+                        <div class="video-thumb"><i class="fas fa-play"></i></div>
+                        <div><strong>Walking in Faith</strong><br>Shepherd Rufus Ojo</div>
+                    </div>
+                    <div class="video-item" onclick="loadVideo('videos/sermon3.mp4', 'God\'s Promises', 'Shepherd Rufus Ojo · May 22, 2025')">
+                        <div class="video-thumb"><i class="fas fa-play"></i></div>
+                        <div><strong>God's Promises</strong><br>Shepherd Rufus Ojo</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="reveal">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <p>We'd love to hear from you</p>
+            </div>
+            <div class="grid-2">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>123 Faith Avenue, Peace City, ST 12345</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <p>(123) 456-7890</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@divinesolution.org</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <p>Mon-Fri: 9am - 5pm</p>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! We will respond soon.');">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <input type="text" placeholder="Subject">
+                    <textarea placeholder="Your Message" rows="4" required></textarea>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Detail Pages Container -->
+    <div id="detailContainer" class="main-wrapper" style="display: none;">
+        <button class="btn btn-back" onclick="hideDetail()"><i class="fas fa-arrow-left"></i> Back</button>
+        <div id="detailContent" class="detail-card"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Divine Solution Parish</h3>
+                <p>Bringing hope and healing through faith.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#ministries">Ministries</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#live">Live</a></li>
+                    <li><a href="#media">Media</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#" onclick="openModal('donateModal')">Donate</a></li>
+                    <li><a href="#" onclick="openModal('prayerModal')">Prayer Requests</a></li>
+                    <li><a href="#">Volunteer</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Divine Solution Parish. All rights reserved. | Shepherd Rufus Ojo</p>
+        </div>
+    </footer>
+
+    <!-- Bottom Navigation (mobile) -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" data-page="home"><i class="fas fa-home"></i><span>Home</span></div>
+        <div class="nav-item" data-page="ministries"><i class="fas fa-hands-helping"></i><span>Ministries</span></div>
+        <div class="nav-item" data-page="events"><i class="fas fa-calendar"></i><span>Events</span></div>
+        <div class="nav-item" data-page="live"><i class="fas fa-video"></i><span>Live</span></div>
+        <div class="nav-item" data-page="media"><i class="fas fa-play-circle"></i><span>Media</span></div>
+    </nav>
+
+    <!-- FAB -->
+    <div class="fab" id="fab"><i class="fas fa-plus"></i></div>
+    <div class="fab-menu" id="fabMenu">
+        <div class="fab-menu-item" onclick="openModal('prayerModal')"><i class="fas fa-pray"></i> Prayer Request</div>
+        <div class="fab-menu-item" onclick="openModal('donateModal')"><i class="fas fa-hand-holding-heart"></i> Donate</div>
+        <div class="fab-menu-item" onclick="openModal('contactModal')"><i class="fas fa-envelope"></i> Contact</div>
+    </div>
+
+    <!-- Drawer -->
+    <div class="drawer" id="drawer">
+        <h3><i class="fas fa-church"></i> Divine Solution</h3>
+        <ul style="list-style: none; margin-top: 2rem;">
+            <li style="margin: 1rem 0;" onclick="scrollToSection('home'); hideDetail();"><i class="fas fa-home"></i> Home</li>
+            <li style="margin: 1rem 0;" onclick="scrollToSection('ministries'); hideDetail();"><i class="fas fa-hands-helping"></i> Ministries</li>
+            <li style="margin: 1rem 0;" onclick="scrollToSection('events'); hideDetail();"><i class="fas fa-calendar"></i> Events</li>
+            <li style="margin: 1rem 0;" onclick="scrollToSection('live'); hideDetail();"><i class="fas fa-video"></i> Live</li>
+            <li style="margin: 1rem 0;" onclick="scrollToSection('media'); hideDetail();"><i class="fas fa-play-circle"></i> Media</li>
+        </ul>
+    </div>
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <!-- Modals -->
+    <div id="prayerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('prayerModal')">&times;</span>
+            <h3>Prayer Request</h3>
+            <input type="text" placeholder="Your name">
+            <textarea placeholder="Prayer request..."></textarea>
+            <button class="btn" onclick="alert('Submitted! We are praying for you.'); closeModal('prayerModal')">Submit</button>
+        </div>
+    </div>
+    <div id="donateModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('donateModal')">&times;</span>
+            <h3>Give</h3>
+            <p>Support our parish online.</p>
+            <button class="btn">Donate via PayPal</button>
+            <button class="btn-outline-light mt-2">Credit Card</button>
+        </div>
+    </div>
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('contactModal')">&times;</span>
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Faith Ave, Peace City</p>
+            <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+            <input type="text" placeholder="Your message">
+            <button class="btn">Send</button>
+        </div>
+    </div>
+
+    <script>
+        // Dark mode
+        let darkMode = localStorage.getItem('darkMode') === 'true';
+        const body = document.body;
+        const themeToggle = document.getElementById('themeToggle');
+        if (darkMode) {
+            body.classList.add('dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        themeToggle.addEventListener('click', () => {
+            darkMode = !darkMode;
+            body.classList.toggle('dark', darkMode);
+            localStorage.setItem('darkMode', darkMode);
+            themeToggle.innerHTML = darkMode ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(r => observer.observe(r));
+
+        // Detail view handling
+        const homePage = document.getElementById('homePage');
+        const detailContainer = document.getElementById('detailContainer');
+        const detailContent = document.getElementById('detailContent');
+        const bottomNav = document.querySelector('.bottom-nav');
+        const footer = document.querySelector('footer');
+
+        function showDetail(type, id) {
+            // Hide home page, show detail container
+            homePage.style.display = 'none';
+            detailContainer.style.display = 'block';
+            bottomNav.style.display = 'none';
+            footer.style.display = 'none';
+
+            // Generate content based on type/id
+            let content = '';
+            if (type === 'ministry') {
+                content = getMinistryDetail(id);
+            } else if (type === 'event') {
+                content = getEventDetail(id);
+            } else if (type === 'galleryCategory') {
+                content = getGalleryCategoryDetail(id);
+            }
+            detailContent.innerHTML = content;
+        }
+
+        function hideDetail() {
+            homePage.style.display = 'block';
+            detailContainer.style.display = 'none';
+            bottomNav.style.display = 'flex';
+            footer.style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function getMinistryDetail(id) {
+            const ministries = {
+                children: {
+                    title: 'Children\'s Ministry',
+                    description: 'Our Children\'s Ministry is dedicated to nurturing young hearts with the love of God. We provide a safe, fun, and engaging environment where children can learn about Jesus through stories, songs, and activities.',
+                    schedule: 'Sundays at 10:00 AM',
+                    ageGroup: 'Ages 3-12',
+                    coordinator: 'Sister Mary',
+                    image: 'https://picsum.photos/600/400?random=100'
+                },
+                youth: {
+                    title: 'Youth Ministry',
+                    description: 'The Youth Ministry empowers teenagers to grow in their faith, build lasting friendships, and discover their purpose. We meet weekly for Bible study, games, and outreach projects.',
+                    schedule: 'Wednesdays at 7:00 PM',
+                    ageGroup: 'Ages 13-18',
+                    coordinator: 'Brother John',
+                    image: 'https://picsum.photos/600/400?random=101'
+                },
+                women: {
+                    title: 'Women\'s Ministry',
+                    description: 'Women\'s Ministry provides a supportive community for women to connect, study God\'s Word, and encourage one another. We host regular meetings, retreats, and service opportunities.',
+                    schedule: 'Thursdays at 10:00 AM',
+                    coordinator: 'Pastor Ruth',
+                    image: 'https://picsum.photos/600/400?random=102'
+                },
+                men: {
+                    title: 'Men\'s Ministry',
+                    description: 'Men\'s Ministry helps men become strong spiritual leaders in their families and communities. We gather for breakfast, Bible study, and fellowship.',
+                    schedule: 'Saturdays at 8:00 AM',
+                    coordinator: 'Deacon James',
+                    image: 'https://picsum.photos/600/400?random=103'
+                },
+                worship: {
+                    title: 'Worship Team',
+                    description: 'The Worship Team leads the congregation in praise and worship through music. We are always looking for talented musicians and singers.',
+                    schedule: 'Rehearsals: Fridays at 6:00 PM',
+                    coordinator: 'Brother David',
+                    image: 'https://picsum.photos/600/400?random=104'
+                },
+                outreach: {
+                    title: 'Outreach Ministry',
+                    description: 'Outreach Ministry serves our local community through food drives, homeless shelters, and evangelism. We believe in showing God\'s love in practical ways.',
+                    schedule: 'Various events',
+                    coordinator: 'Sister Martha',
+                    image: 'https://picsum.photos/600/400?random=105'
+                }
+            };
+            const m = ministries[id];
+            return `
+                <h2>${m.title}</h2>
+                <img src="${m.image}" alt="${m.title}">
+                <p>${m.description}</p>
+                <p><strong>Schedule:</strong> ${m.schedule}</p>
+                <p><strong>Coordinator:</strong> ${m.coordinator}</p>
+                ${m.ageGroup ? `<p><strong>Age Group:</strong> ${m.ageGroup}</p>` : ''}
+                <p>For more information, please contact the church office.</p>
+            `;
+        }
+
+        function getEventDetail(id) {
+            const events = {
+                picnic: {
+                    title: 'Summer Picnic',
+                    date: 'June 15, 2025 · 2:00 PM',
+                    location: 'Central Park, Shelter B',
+                    description: 'Join us for a fun-filled afternoon of food, games, and fellowship. Bring your family and a dish to share!',
+                    image: 'https://picsum.photos/600/400?random=200'
+                },
+                prayer: {
+                    title: 'Prayer Night',
+                    date: 'June 22, 2025 · 7:00 PM',
+                    location: 'Sanctuary',
+                    description: 'A special evening of prayer, worship, and seeking God\'s presence. All are welcome.',
+                    image: 'https://picsum.photos/600/400?random=201'
+                },
+                outreach: {
+                    title: 'Community Outreach',
+                    date: 'June 29, 2025 · 10:00 AM',
+                    location: 'Downtown Square',
+                    description: 'We will be distributing food and sharing God\'s love with the homeless. Meet at the church at 9am.',
+                    image: 'https://picsum.photos/600/400?random=202'
+                }
+            };
+            const e = events[id];
+            return `
+                <h2>${e.title}</h2>
+                <img src="${e.image}" alt="${e.title}">
+                <p><strong>Date & Time:</strong> ${e.date}</p>
+                <p><strong>Location:</strong> ${e.location}</p>
+                <p>${e.description}</p>
+                <button class="btn" onclick="alert('You are registered!')">Register</button>
+            `;
+        }
+
+        // Gallery filter
+        window.filterGallery = function(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const tabs = document.querySelectorAll('.category-tab');
+            tabs.forEach(tab => {
+                const tabText = tab.innerText.toLowerCase();
+                tab.classList.toggle('active', (category === 'all' && tabText === 'all') || tabText === category);
+            });
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        };
+
+        // Video loader
+        window.loadVideo = (src, title, subtitle) => {
+            const video = document.getElementById('mainVideoPlayer');
+            video.querySelector('source').src = src;
+            video.load();
+            video.play();
+            document.getElementById('videoTitle').innerText = title;
+            document.getElementById('videoSubtitle').innerText = subtitle;
+        };
+
+        // Modal functions
+        window.openModal = (id) => {
+            document.getElementById(id).classList.add('show');
+        };
+        window.closeModal = (id) => {
+            document.getElementById(id).classList.remove('show');
+        };
+
+        // Drawer
+        const drawer = document.getElementById('drawer');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+        const menuBtn = document.getElementById('menuBtn');
+        menuBtn.addEventListener('click', () => {
+            drawer.classList.add('open');
+            drawerOverlay.classList.add('show');
+        });
+        drawerOverlay.addEventListener('click', () => {
+            drawer.classList.remove('open');
+            drawerOverlay.classList.remove('show');
+        });
+
+        // FAB
+        const fab = document.getElementById('fab');
+        const fabMenu = document.getElementById('fabMenu');
+        fab.addEventListener('click', () => {
+            fabMenu.classList.toggle('show');
+        });
+        document.addEventListener('click', (e) => {
+            if (!fab.contains(e.target) && !fabMenu.contains(e.target)) {
+                fabMenu.classList.remove('show');
+            }
+        });
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('show');
+            });
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const target = document.getElementById(targetId);
+                if (target) {
+                    hideDetail(); // if detail view is open, go back
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // For drawer clicks
+        window.scrollToSection = (id) => {
+            hideDetail();
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+            drawer.classList.remove('open');
+            drawerOverlay.classList.remove('show');
+        };
+
+        // Bottom navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const page = item.dataset.page;
+                if (page === 'home') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    const section = document.getElementById(page);
+                    if (section) {
+                        section.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Ensure gallery filter works on load
+        filterGallery('all');
+    </script>
+</body>
+</html>
